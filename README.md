@@ -1,117 +1,70 @@
-# training-
-# 🧮 Scientific Calculator | Python OOP
+# Terminal Shape Drawer
 
-A simple command-line scientific calculator built with **Python** using **Object-Oriented Programming (OOP)** principles.
+An interactive Python command-line program that renders geometric shapes with `*`.
+The project demonstrates abstraction, inheritance, encapsulation, and polymorphism.
 
-This project provides basic arithmetic operations and scientific mathematical functions with calculation history and error handling.
+## Requirements
 
-## ✨ Features
+- Python 3.10 or newer
+- No third-party dependencies
 
-- Basic arithmetic operations:
-  - Addition (+)
-  - Subtraction (-)
-  - Multiplication (*)
-  - Division (/)
-- Power and Square Root
-- Trigonometric functions:
-  - Sine (Sin)
-  - Cosine (Cos)
-  - Tangent (Tan)
-- Logarithmic functions:
-  - Log (Base 10)
-  - Natural Log (Ln)
-- Factorial calculation
-- Calculation history
-- Error handling for invalid operations
-- Degree-based trigonometric calculations
+## Run
 
-## 🛠️ Technologies
+From the project directory:
 
-- Python 3
-- Math Module
-- Object-Oriented Programming (OOP)
+```bash
+python app.py
+```
 
-## 📁 Project Structure
+## Run tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Available shapes
+
+1. Square
+2. Rectangle
+3. Right triangle
+4. Inverted right triangle
+5. Pyramid
+6. Diamond
+7. Hollow square
+8. Hollow rectangle
+
+Dimensions must be positive integers. To keep terminal output manageable, each
+dimension is limited to 100.
+
+## Project structure
 
 ```text
-Scientific-Calculator/
-│
-├── calculator.py
-└── README.md
+terminal_shape_drawer/
+├── app.py
+├── README.md
+├── shapes/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── basic.py
+│   └── factory.py
+└── tests/
+    └── test_shapes.py
 ```
 
-## 🚀 Getting Started
+## OOP design
 
-### 1. Clone the Repository
+- **Abstraction:** `Shape` is an abstract base class. It requires concrete shapes
+  to implement `draw()`.
+- **Inheritance:** All eight shape classes inherit from `Shape`.
+- **Encapsulation:** Shape dimensions and the drawing symbol are stored in
+  underscore-prefixed attributes and exposed through read-only properties.
+  Constructor validation prevents invalid dimensions.
+- **Polymorphism:** The application calls `draw()` without needing to know the
+  concrete shape type. Each class supplies its own implementation.
+- **Factory pattern:** `ShapeFactory` centralizes object creation based on the
+  menu selection.
 
-```bash
-git clone https://github.com/aasdy5455-dot/training.git
-```
+## Design notes
 
-### 2. Navigate to the Project Directory
-
-```bash
-cd Scientific-Calculator
-```
-
-### 3. Run the Application
-
-```bash
-python calculator.py
-```
-
-## 📖 OOP Concepts Used
-
-This project demonstrates several Object-Oriented Programming concepts:
-
-- **Classes:** `ScientificCalculator` and `CalculatorApp`
-- **Objects:** Creating calculator instances
-- **Constructors:** Initializing objects using `__init__()`
-- **Methods:** Implementing mathematical operations
-- **Encapsulation:** Managing calculation history inside the calculator object
-- **Exception Handling:** Handling mathematical errors and invalid inputs
-
-## 📸 Example
-
-```text
-===== SCIENTIFIC CALCULATOR =====
-
-1. Addition
-2. Subtraction
-3. Multiplication
-4. Division
-5. Power
-6. Square Root
-7. Sin
-8. Cos
-9. Tan
-10. Log
-11. Ln
-12. Factorial
-13. History
-0. Exit
-
-Select an operation: 1
-
-Enter first number: 10
-Enter second number: 20
-
-Result: 30.0
-```
-
-## 📌 Requirements
-
-- Python 3.8 or higher
-- No external libraries required.
-
-## 🎯 Purpose
-
-This project was developed as a practical exercise to improve Python programming skills and understand the fundamentals of Object-Oriented Programming.
-
-## 📄 License
-
-This project is open-source and available for educational and personal use.
-
----
-
-**Developed with Python 🐍**
+Rendering logic is kept inside each shape class. `TerminalApp` is responsible
+only for the user interface, input collection, and displaying results.
